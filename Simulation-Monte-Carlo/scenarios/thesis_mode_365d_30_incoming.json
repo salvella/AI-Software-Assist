@@ -1,0 +1,110 @@
+{
+  "name": "thesis_mode_365d_30_incoming",
+  "global": {
+    "days": 365,
+    "replications": 50,
+    "incoming_tasks_per_day": 30.0,
+    "seed": 20260329,
+    "governance_effectiveness_values": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4
+    ],
+    "developer_hourly_rate": 150.0,
+    "slowdown_per_debt": 0.03,
+    "paydown_trigger": 8.0,
+    "paydown_hours_if_triggered": 8.0,
+    "paydown_engineers": 2.0,
+    "debt_paydown_hourly_rate": 250.0,
+    "paydown_per_engineer_hour": 0.1,
+    "manifestation_probability_per_day": 0.002,
+    "outage_probability_per_manifested_defect": 0.35,
+    "mttd_hours_per_outage": 2.0,
+    "mttr_hours_per_outage": 6.0,
+    "incident_response_engineers": 5.0,
+    "incident_response_hourly_rate": 300.0,
+    "outage_impact_cost_per_outage": 20000.0,
+    "incidents_reduce_capacity": true,
+    "incident_response_hours_distribution": "lognormal",
+    "incident_response_hours_median": 8.0,
+    "incident_response_hours_p90": 24.0,
+    "incident_response_hours_max": 72.0
+  },
+  "methods": {
+    "WATERFALL": {
+      "base_delivery_capacity_per_day": 10.126582278481012,
+      "defects_per_task": 0.22,
+      "pre_release_detection_rate": 0.72,
+      "debt_per_task": 0.055,
+      "debt_per_escaped_defect": 0.14,
+      "phase_hours": {
+        "ANALYSIS": 1.0,
+        "PLANNING": 0.9,
+        "EXECUTION": 1.0,
+        "VALIDATION": 0.8,
+        "DEPLOY": 0.25
+      }
+    },
+    "AGILE": {
+      "base_delivery_capacity_per_day": 18.18181818181818,
+      "defects_per_task": 0.25,
+      "pre_release_detection_rate": 0.76,
+      "debt_per_task": 0.075,
+      "debt_per_escaped_defect": 0.16,
+      "phase_hours": {
+        "PLANNING": 0.45,
+        "EXECUTION": 0.9,
+        "VALIDATION": 0.65,
+        "DEPLOY": 0.2
+      }
+    },
+    "PROMPT": {
+      "base_delivery_capacity_per_day": 27.586206896551726,
+      "defects_per_task": 0.42,
+      "pre_release_detection_rate": 0.58,
+      "debt_per_task": 0.105,
+      "debt_per_escaped_defect": 0.24,
+      "phase_hours": {
+        "PROMPTING": 0.2,
+        "EXECUTION": 0.45,
+        "VALIDATION": 0.65,
+        "DEPLOY": 0.15
+      }
+    },
+    "AGENTIC": {
+      "base_delivery_capacity_per_day": 22.222222222222225,
+      "defects_per_task": 0.38,
+      "pre_release_detection_rate": 0.64,
+      "debt_per_task": 0.095,
+      "debt_per_escaped_defect": 0.22,
+      "phase_hours": {
+        "PLANNING": 0.35,
+        "AGENT_EXECUTION": 0.55,
+        "VALIDATION": 0.75,
+        "DEPLOY": 0.15
+      }
+    },
+    "AUTOBAHN": {
+      "base_delivery_capacity_per_day": 15.384615384615383,
+      "defects_per_task": 0.2,
+      "pre_release_detection_rate": 0.82,
+      "debt_per_task": 0.045,
+      "debt_per_escaped_defect": 0.11,
+      "phase_hours": {
+        "ANALYSIS": 0.55,
+        "PLANNING": 0.35,
+        "EXECUTION": 0.75,
+        "VALIDATION": 0.55,
+        "GOVERNANCE": 0.25,
+        "DEPLOY": 0.15
+      }
+    }
+  },
+  "metadata": {
+    "capacity_model": "fixed_labor_hours",
+    "labor_hours_per_day": 40.0,
+    "activity_cost_only": true
+  }
+}
